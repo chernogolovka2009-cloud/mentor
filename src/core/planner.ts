@@ -1,5 +1,4 @@
-import { ProjectState, Task, TaskStatus } from '../domain/types.js';
-const TERMINAL: TaskStatus[] = ['completed','failed','skipped'];
+import { ProjectState, Task } from '../domain/types.js';
 export class Planner {
   static detectCycles(tasks: Record<string, Task>): string[] {
     const visiting = new Set<string>(), visited = new Set<string>(), cycles: string[] = [];
