@@ -12,7 +12,13 @@ export class Scanner {
   constructor(private root: string, private options: ScanOptions = {}) {}
   async scan(): Promise<ScanResult> {
     const root = await fs.realpath(this.root); const opts = { ...DEFAULTS, ...this.options };
-    const ig = ignore();
+    // TypeScript 6 resolves the package's CommonJS typings as a module namespace
+    // under NodeNext. The runtime default export is still the ignore factory.
+    const createIgnore = ignore as unknown as () => {
+      add(patterns: string | string[]): void;
+      ignores(path: string): boolean;
+    };
+    const ig = createIgnore();
     try { ig.add(await fs.readFile(path.join(root, '.gitignore'), 'utf8')); } catch (e) { if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw new Error(`Cannot read .gitignore: ${(e as Error).message}`); }
     ig.add(SKIP_DIRS);
     const files: string[] = []; let totalFiles = 0; let truncated = false;
