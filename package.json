@@ -20,7 +20,7 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/src/cli.js",
     "mcp": "node dist/src/mcp/server.js",
-    "test": "npm run build && node --test dist/tests",
+    "test": "npm run build && node --test \"dist/tests/*.test.js\"",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "validate": "npm run typecheck && npm test",
     "lint": "eslint src tests",
