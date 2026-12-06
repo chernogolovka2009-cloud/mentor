@@ -16,7 +16,7 @@ export class GapDetector {
         const stat = await fs.stat(full); if (stat.size > 1024 * 1024) continue;
         const content = await fs.readFile(full, 'utf8'); const lines = content.split(/\r?\n/);
         for (let i = 0; i < lines.length; i++) {
-          const match = lines[i].match(/\b(TODO|FIXME|XXX|HACK)\b(?:\s*[:\-])?\s*(.*)/i);
+          const match = lines[i].match(/\b(TODO|FIXME|XXX|HACK)\b(?:\s*[:-])?\s*(.*)/i);
           if (!match) continue;
           gaps.push({ id:`gap-${match[1].toLowerCase()}-${file.replace(/[^a-zA-Z0-9]/g,'-')}-${i+1}`, description:`Unresolved ${match[1].toUpperCase()} marker.`, severity:match[1].toUpperCase()==='FIXME'?'medium':'low', evidence:lines[i].trim().slice(0,300), file, line:i+1, consequences:'This marker may indicate unfinished work or a known concern; review its context before prioritizing.', recommendation:'Review the marker, resolve it, or track it as an explicit issue.', confidence:'confirmed' });
         }
