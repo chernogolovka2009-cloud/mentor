@@ -1,0 +1,4 @@
+node_modules
+dist
+.mentor
+package-lock.json
