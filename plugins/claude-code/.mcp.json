@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "mentor": {
+      "command": "mentor-mcp",
+      "args": [],
+      "env": {
+        "MENTOR_WORKSPACE": "${CLAUDE_PROJECT_DIR}"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "mentor",
+  "version": "1.1.0",
+  "description": "Dependency-aware engineering mentor and workflow tools for Claude Code",
+  "author": { "name": "MENTOR contributors" },
+  "license": "MIT",
+  "keywords": ["engineering", "architecture", "mcp", "planning"]
+}
